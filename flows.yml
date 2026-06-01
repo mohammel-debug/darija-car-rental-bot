@@ -1,0 +1,153 @@
+flows:
+
+  contratar_mutua_flow:
+    description: Flujo para contratar un seguro de coche. Se activa cuando el usuario quiere contratar un seguro de coche.
+    steps:
+      - action: utter_mutua_inicio
+      - action: utter_mutua_explicacion_cp
+      - collect: codigo_postal
+      - action: utter_mutua_ciudad_encanto
+
+      - id: collect_fecha_nacimiento
+        collect: fecha_nacimiento
+      - action: action_validate_fecha_nacimiento
+        next:
+          - if: "slots.fecha_nac_valida == false"
+            then:
+              - set_slots:
+                  - fecha_nacimiento: null
+                  - fecha_nac_valida: null
+                  - es_menor_edad: null
+                next: collect_fecha_nacimiento
+          - if: "slots.es_menor_edad == true"
+            then:
+              - action: utter_error_edad
+                next: END
+          - else:
+              - action: utter_fecha_ok
+                next: collect_edad_carne
+
+      - id: collect_edad_carne
+        collect: edad_carne
+        next:
+          - if: "slots.edad_carne < 18"
+            then:
+              - action: utter_error_edad
+                next: END
+          - else:
+              - action: utter_mutua_buena_edad
+                next: collect_matricula_coche
+
+      - id: collect_matricula_coche
+        collect: matricula_coche
+      - action: action_validate_matricula
+        next:
+          - if: "slots.matricula_valida == false"
+            then:
+              - set_slots:
+                  - matricula_coche: null
+                  - matricula_valida: null
+                next: collect_matricula_coche
+          - else:
+              - action: utter_ok
+                next: collect_ano_compra
+
+      - id: collect_ano_compra
+        collect: ano_compra
+      - action: action_validate_ano_compra
+        next:
+          - if: "slots.ano_compra_valido == false"
+            then:
+              - set_slots:
+                  - ano_compra: null
+                  - ano_compra_valido: null
+                next: collect_ano_compra
+          - else:
+              - action: utter_mutua_datos_coche
+                next: collect_caso_habitual_conductor
+
+      - id: collect_caso_habitual_conductor
+        collect: caso_habitual_conductor
+        next:
+          - if: "slots.caso_habitual_conductor == false"
+            then:
+              - action: utter_ok
+                next: collect_descripcion_uso
+          - else:
+              - action: utter_ok
+                next: collect_fecha_inicio
+
+      - id: collect_descripcion_uso
+        collect: descripcion_uso_vehiculo
+
+      - id: collect_fecha_inicio
+        collect: fecha_inicio
+      - action: action_validate_fecha_inicio
+        next:
+          - if: "slots.fecha_inicio_valida == false"
+            then:
+              - set_slots:
+                  - fecha_inicio: null
+                  - fecha_inicio_valida: null
+                next: collect_fecha_inicio
+          - else:
+              - action: utter_fecha_ok
+                next: collect_dni_usuario
+
+      - id: collect_dni_usuario
+        collect: dni_usuario
+      - action: action_validate_dni
+        next:
+          - if: "slots.dni_valido == false"
+            then:
+              - set_slots:
+                  - dni_usuario: null
+                  - dni_valido: null
+                next: collect_dni_usuario
+          - else:
+              - action: utter_mutua_proteccion_datos
+                next: collect_telefono_usuario
+
+      - id: collect_telefono_usuario
+        collect: telefono_usuario
+      - action: action_validate_telefono
+        next:
+          - if: "slots.telefono_valido == false"
+            then:
+              - set_slots:
+                  - telefono_usuario: null
+                  - telefono_valido: null
+                next: collect_telefono_usuario
+          - else:
+              - action: utter_mutua_fin_presupuesto
+                next: END
+
+
+  reportar_accidente_flow:
+    description: Flujo para reportar un accidente. Se activa cuando el cliente quiere reportar un accidente con su seguro.
+    steps:
+      - action: utter_accidente_inicio
+
+      - collect: numero_poliza
+      - id: collect_dni_titular
+        collect: dni_titular
+      - action: action_validate_dni_titular
+        next:
+          - if: "slots.dni_titular_valido == false"
+            then:
+              - set_slots:
+                  - dni_titular: null
+                  - dni_titular_valido: null
+                next: collect_dni_titular
+          - else:
+              - action: utter_identidad_verificada
+                next: collect_descripcion_accidente
+
+      - id: collect_descripcion_accidente
+        collect: descripcion_accidente
+      - collect: mas_personas_en_coche
+      - collect: hay_heridos
+      - collect: ubicacion_accidente
+
+      - action: utter_accidente_confirmado
+        next: END

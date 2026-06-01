@@ -1,0 +1,193 @@
+version: "3.1"
+
+slots:
+  # contratar seguro
+
+  codigo_postal:
+    type: text
+    mappings:
+      - type: from_llm
+  fecha_nacimiento:
+    type: text
+    mappings:
+      - type: from_llm
+  edad_carne:
+    type: float
+    mappings:
+      - type: from_llm
+  matricula_coche:
+    type: text
+    mappings:
+      - type: from_llm
+  ano_compra:
+    type: text
+    mappings:
+      - type: from_llm
+  caso_habitual_conductor:
+    type: bool
+    mappings:
+      - type: from_llm
+  descripcion_uso_vehiculo:
+    type: text
+    mappings:
+      - type: from_llm
+  fecha_inicio:
+    type: text
+    mappings:
+      - type: from_llm
+  dni_usuario:
+    type: text
+    mappings:
+      - type: from_llm
+  telefono_usuario:
+    type: text
+    mappings:
+      - type: from_llm
+  
+  
+  fecha_nac_valida:
+    type: bool
+    mappings:
+      - type: controlled
+  es_menor_edad:
+    type: bool
+    mappings:
+      - type: controlled
+  matricula_valida:
+    type: bool
+    mappings:
+      - type: controlled
+  ano_compra_valido:
+    type: bool
+    mappings:
+      - type: controlled
+  fecha_inicio_valida:
+    type: bool
+    mappings:
+      - type: controlled
+  dni_valido:
+    type: bool
+    mappings:
+      - type: controlled
+  telefono_valido:
+    type: bool
+    mappings:
+      - type: controlled
+
+  # asistencia carreteera
+  numero_poliza:
+    type: text
+    mappings:
+      - type: from_llm
+  dni_titular:
+    type: text
+    mappings:
+      - type: from_llm
+  descripcion_accidente:
+    type: text
+    mappings:
+      - type: from_llm
+  mas_personas_en_coche:
+    type: text
+    mappings:
+      - type: from_llm
+  hay_heridos:
+    type: text
+    mappings:
+      - type: from_llm
+  ubicacion_accidente:
+    type: text
+    mappings:
+      - type: from_llm
+  
+  
+  dni_titular_valido:
+    type: bool
+    mappings:
+      - type: controlled
+
+responses:
+  # seguro
+  utter_mutua_inicio:
+    - text: "Para poder conseguirte el mejor precio necesitaré algunos datos."
+  utter_mutua_explicacion_cp:
+    - text: "Conociendo el lugar donde vives personalizaremos más el precio de tu seguro."
+  utter_ask_codigo_postal:
+    - text: "Para empezar, ¿cuál es tu código postal? 📍"
+  utter_mutua_ciudad_encanto:
+    - text: "¡Me encanta tu ciudad! ♥️"
+  utter_ask_fecha_nacimiento:
+    - text: "¿Cuál es tu fecha de nacimiento? (formato DD/MM/AAAA)"
+  utter_ask_fecha_nacimiento_retry:
+    - text: "Fecha no válida. Asegúrate de que la fecha es correcta. Recuerda que la fecha tiene que seguir el formato DD/MM/AAAA."
+  utter_fecha_ok:
+    - text: "¡Perfecto, fecha registrada!"
+  utter_ask_edad_carne:
+    - text: "¿Qué edad tenías cuando obtuviste el carné de conducir?"
+  utter_error_edad:
+    - text: "Lo sentimos, debes ser mayor de 18 años."
+  utter_mutua_buena_edad:
+    - text: "¡Genial! Buena edad para empezar a conducir 🚙"
+  utter_ask_matricula_coche:
+    - text: "¿Cuál es la matrícula de tu coche? (formato 1234ABC)"
+  utter_ask_matricula_coche_retry:
+    - text: "Matrícula no válida. Asegúrate de que la fecha es correcta. Recuerda que el formato correcto es 4 números seguidos de 3 letras mayúsculas (ejemplo: 1234ABC)."
+  utter_ok:
+    - text: "¡Perfecto!"
+  utter_ask_ano_compra:
+    - text: "¿En qué año compraste tu coche?"
+  utter_ask_ano_compra_retry:
+    - text: "Año no válido. El año de compra tiene que ser entre 1900 y 2026."
+  utter_mutua_datos_coche:
+    - text: "Recuerda que tu coche debe tener la ITV en vigor para que el seguro sea válido."
+  utter_ask_caso_habitual_conductor:
+    - text: "¿Eres el conductor habitual del vehículo? Normalmente los conductores tienen el coche en garaje, hacen uso diario y unos 10.000km al año. ¿Es tu caso?"
+  utter_ask_descripcion_uso_vehiculo:
+    - text: "¿Cómo sueles utilizar tu vehículo? (kms anuales, dónde lo apareas, uso personal o laboral)"
+  utter_ask_fecha_inicio:
+    - text: "¿Cuándo quieres que empiece tu seguro? (formato DD/MM/AAAA)"
+  utter_ask_fecha_inicio_retry:
+    - text: "Fecha no válida."
+  utter_ask_dni_usuario:
+    - text: "¡Ya casi tenemos tu oferta lista! ¿Cuál es tu DNI?"
+  utter_ask_dni_usuario_retry:
+    - text: "DNI no válido. Debe tener 8 números seguidos de 1 letra mayúscula (ejemplo: 12345678Z)."
+  utter_mutua_proteccion_datos:
+    - text: "Tu DNI está seguro con nosotros 🔒 Asegúrate de que todos los datos son correctos."
+  utter_ask_telefono_usuario:
+    - text: "Por último, ¿cuál es tu número de teléfono?"
+  utter_ask_telefono_usuario_retry:
+    - text: "Número no válido. Introduce los 9 dígitos sin espacios ni guiones."
+  utter_mutua_fin_presupuesto:
+    - text: "¡Todo listo! Un asesor de Mutua Madrileña te llamará al {telefono_usuario} para darte el mejor precio. ¡Gracias por confiar en nosotros!"
+
+  # asistencia
+  utter_accidente_inicio:
+    - text: "Lamento escuchar eso. Voy a ayudarte a reportar el accidente lo antes posible."
+  utter_ask_numero_poliza:
+    - text: "¿Cuál es tu número de póliza?"
+  utter_ask_dni_titular:
+    - text: "¿Cuál es el DNI del titular de la póliza?"
+  utter_ask_dni_titular_retry:
+    - text: "DNI no válido. Debe tener 8 números seguidos de 1 letra mayúscula."
+  utter_identidad_verificada:
+    - text: "Identidad verificada correctamente."
+  utter_ask_descripcion_accidente:
+    - text: "¿Puedes describirme brevemente qué ha pasado?"
+  utter_ask_mas_personas_en_coche:
+    - text: "¿Había más personas en el vehículo además del conductor?"
+  utter_ask_hay_heridos:
+    - text: "¿Hubo algún herido en el accidente?"
+  utter_ask_ubicacion_accidente:
+    - text: "¿Dónde ocurrió el accidente?"
+  utter_accidente_confirmado:
+    - text: "Accidente reportado correctamente. Hemos notificado a los responsables. En breve se pondrán en contacto contigo."
+
+actions:
+  - action_validate_fecha_nacimiento
+  - action_validate_matricula
+  - action_validate_ano_compra
+  - action_validate_fecha_inicio
+  - action_validate_dni
+  - action_validate_telefono
+  - action_validate_dni_titular
